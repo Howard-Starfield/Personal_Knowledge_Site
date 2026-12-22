@@ -31,15 +31,15 @@ former pin `v22.16.0` both plugins failed to load while the build still exited 0
 
 ## Key Quartz plugins
 
-| Package                              | Exact resolved version | Scope                                                                  |
-| ------------------------------------ | ---------------------: | ---------------------------------------------------------------------- |
-| `@quartz-community/types`            |                `0.3.0` | Shared plugin types                                                    |
-| `@quartz-community/content-index`    |                `0.1.0` | Sitemap/RSS/content metadata                                           |
-| `@quartz-community/content-page`     |                `0.1.0` | Content pages                                                          |
-| `@quartz-community/folder-page`      |                `0.1.0` | Folder/category pages                                                  |
-| `@quartz-community/explicit-publish` |                `0.1.0` | Opt-in public publishing                                               |
-| `@quartz-community/comments`         |                `0.1.0` | Installed but disabled; optional later community discussion            |
-| `@quartz-community/graph`            |                `0.1.0` | Installed but must remain disabled until runtime-CDN issue is resolved |
+| Package                              | Exact resolved version | Scope                                                                                                           |
+| ------------------------------------ | ---------------------: | --------------------------------------------------------------------------------------------------------------- |
+| `@quartz-community/types`            |                `0.3.0` | Shared plugin types                                                                                             |
+| `@quartz-community/content-index`    |                `0.1.0` | Sitemap/RSS/content metadata                                                                                    |
+| `@quartz-community/content-page`     |                `0.1.0` | Content pages                                                                                                   |
+| `@quartz-community/folder-page`      |                `0.1.0` | Folder/category pages                                                                                           |
+| `@quartz-community/explicit-publish` |                `0.1.0` | Opt-in public publishing                                                                                        |
+| `@quartz-community/comments`         |                `0.1.0` | Installed but disabled; cannot key a thread to a content ID, so ADR-0003 slice 3 wraps Giscus in a local plugin |
+| `@quartz-community/graph`            |                `0.1.0` | Installed but must remain disabled until runtime-CDN issue is resolved                                          |
 
 All other plugin and transitive versions come from the committed lockfile. Version ranges in `package.json` are not evidence of the installed version.
 
@@ -102,7 +102,8 @@ Do not run `npm audit fix` or `--force`. Dependency upgrades must be explicit, s
 ## Required commands
 
 The CI job `verify` in `.github/workflows/ci.yaml` runs these commands in order on every pull
-request and every push to `v5`, on the `.node-version` runtime (`v24.14.0`, npm `11.9.0`), with
+request (into any branch, including `study`) and every push to `v5` or `study`, on the
+`.node-version` runtime (`v24.14.0`, npm `11.9.0`), with
 actions pinned to commit SHAs (`actions/checkout` `v7.0.1`, `actions/setup-node` `v7.1.0`). Run the
 same list locally before opening a pull request:
 
@@ -136,4 +137,4 @@ At that time `npm run check` failed the repository-wide Prettier gate on pre-exi
 
 - `configuration.baseUrl` is intentionally unset pending the owner's public URL choice. Generated Open Graph URLs currently contain `https://undefined/` and block deployment.
 - `quartz/components/Head.tsx` hard-codes a `cdnjs.cloudflare.com` preconnect, and the Obsidian-flavored Markdown Mermaid client can dynamically import Mermaid from cdnjs when a Mermaid block is present. The baseline site reads without that import, but the remote-runtime policy is not yet satisfied. Do not patch Quartz core without an approved ADR or supported override.
-- Giscus/comments, graph, analytics, RSS, and sitemap remain disabled. Public article reading does not depend on a Worker script or private runtime service.
+- Giscus/comments, graph, analytics, RSS, and sitemap remain disabled. ADR-0003 schedules Giscus for slice 3 as a remote runtime dependency (script and iframe from `giscus.app`); record its exact origins here before enabling it. Public article reading does not depend on a Worker script or private runtime service.

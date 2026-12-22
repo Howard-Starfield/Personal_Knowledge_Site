@@ -53,10 +53,29 @@ publish.
 ## Agent and publishing boundary
 
 Agents work on explicit tasks and selected inputs. They do not sweep private
-folders, invent quiz answers, self-review, auto-merge, push to protected
-production, deploy, close captures before merge, or treat generated drafts as
-canonical content. Git branch/pull-request review remains the publication
-boundary.
+folders, invent quiz answers, self-review, push to protected production, deploy,
+or treat generated drafts as canonical content. Git branch/pull-request review
+remains the publication boundary, and agents do not merge their own work. One
+carve-out (ADR-0003): in an owner-started run, the Learning Inbox agent may
+merge its own pull request into the non-production `study` branch after the
+required `verify` check passes. It never merges into `v5`, and it closes a note
+only after the change reaches `v5` or the owner rejects it.
+
+## Learning Inbox, study branch, and comments
+
+- Owner notes live as issues in the private `learning-inbox` repository. Only
+  the owner may post; the agent rejects notes from any other author.
+- The inbox repository's name appears in public HTML through the note link and
+  is not a secret; access control is the repository's private visibility.
+- Note text and selected text never enter this public repository, pull
+  requests, commit messages, or static output.
+- `study` is a branch of the public repository: everything merged into it is
+  publicly visible on GitHub even though it is not on the shared site.
+- Giscus threads live in public GitHub Discussions, and Giscus loads a script
+  and iframe from `giscus.app`. Before enabling it (Phase 4): allow only the
+  required Giscus origins in any Content-Security-Policy, add the About-page
+  privacy note, load lazily, and isolate failure.
+- Visitor comments are never an agent input.
 
 ## Incident-safe behavior
 
