@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import fs from "node:fs"
 import test from "node:test"
+import type { FullSlug, QuartzComponentProps } from "@quartz-community/types"
 import { render } from "preact-render-to-string"
 import YAML from "yaml"
 import { OwnerNote } from "./components/index.ts"
@@ -11,16 +12,19 @@ const page = "https://example.test/courses/a/lessons/01-one"
 
 function renderFor(frontmatter: Record<string, unknown>): string {
   const Component = OwnerNote()
-  const vnode = Component({
+  const props: QuartzComponentProps = {
     ctx: {},
     externalResources: { css: [], js: [], additionalHead: [] },
-    fileData: { slug: "courses/a/lessons/01-one", frontmatter },
+    fileData: {
+      slug: "courses/a/lessons/01-one" as FullSlug,
+      frontmatter: { title: "One", ...frontmatter },
+    },
     cfg: { baseUrl: "example.test" },
     children: [],
     tree: { type: "root", children: [] },
     allFiles: [],
-    displayClass: undefined,
-  } as unknown as Parameters<typeof Component>[0])
+  }
+  const vnode = Component(props)
   return vnode === null ? "" : render(vnode as Parameters<typeof render>[0])
 }
 
