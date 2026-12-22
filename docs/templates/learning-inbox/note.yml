@@ -1,0 +1,43 @@
+# Source for .github/ISSUE_TEMPLATE/note.yml in the private learning-inbox repository (ADR-0003).
+# scripts/inbox.ts parses these labels and scripts/inbox.test.ts pins them; change them together.
+name: Private note
+description: A note about a page of the Knowledge Fieldbook.
+title: "Note"
+labels: ["ready"]
+body:
+  - type: input
+    id: content_id
+    attributes:
+      label: Page content ID
+      description: Filled in by the site. Do not change it.
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+      description: Filled in by the site.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of note
+      options:
+        - Question
+        - Explain this better
+        - Quiz me more
+        - Correction
+        - Study note
+        - Reminder
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Your note
+    validations:
+      required: true
+  - type: textarea
+    id: selection
+    attributes:
+      label: Selected text
+      description: The text you selected on the page, if any.

@@ -110,6 +110,12 @@ plugins:
   - source: "./plugins/generated-index"
     enabled: true
     order: 82
+  - source: "./plugins/owner-note"
+    enabled: true
+    order: 84
+    layout:
+      position: afterBody
+      priority: 1
   - source: "./plugins/chapter-navigation"
     enabled: true
     order: 85

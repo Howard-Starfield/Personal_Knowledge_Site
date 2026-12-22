@@ -1,0 +1,31 @@
+.page a.owner-note {
+  display: inline-block;
+  margin: 1.5rem 0 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--darkgray);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.page a.owner-note:hover {
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+.owner-note__hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media print {
+  .page a.owner-note {
+    display: none;
+  }
+}

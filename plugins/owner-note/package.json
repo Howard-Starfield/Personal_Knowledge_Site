@@ -1,0 +1,30 @@
+{
+  "name": "@knowledge-fieldbook/owner-note",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./components": "./components/index.ts"
+  },
+  "quartz": {
+    "name": "owner-note",
+    "displayName": "Owner note link",
+    "category": [
+      "component"
+    ],
+    "version": "0.1.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultOrder": 84,
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "OwnerNote": {
+        "displayName": "Owner note link",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 1
+      }
+    }
+  }
+}
