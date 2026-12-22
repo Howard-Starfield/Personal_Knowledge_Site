@@ -181,3 +181,27 @@ test("rejects missing images and embeds", (t) => {
   assert.match(result.stderr, /unresolved image asset "images\/missing.png"/)
   assert.match(result.stderr, /unresolved embed "absent.png"/)
 })
+
+test("accepts boolean comments values", (t) => {
+  const enabled = article.replace("tags: []\n---", "tags: []\ncomments: true\n---")
+  const disabled = category.replace("tags: []\n---", "tags: []\ncomments: false\n---")
+  const root = createFixture({ "topic/index.md": disabled, "topic/article.md": enabled })
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+
+  const result = runValidator(root)
+
+  assert.equal(result.status, 0, result.stderr)
+})
+
+test("rejects a comments value that is not a boolean", (t) => {
+  for (const value of ['"false"', "0", "yes-please"]) {
+    const invalid = article.replace("tags: []\n---", `tags: []\ncomments: ${value}\n---`)
+    const root = createFixture({ "topic/index.md": category, "topic/article.md": invalid })
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+
+    const result = runValidator(root)
+
+    assert.notEqual(result.status, 0, `comments: ${value} should fail`)
+    assert.match(result.stderr, /comments must be true or false when present/)
+  }
+})

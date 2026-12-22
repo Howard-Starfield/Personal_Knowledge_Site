@@ -112,6 +112,9 @@ function validateCommon(record) {
   ) {
     fail(record, "tags must be an array of non-empty strings")
   }
+  if ("comments" in data && typeof data.comments !== "boolean") {
+    fail(record, "comments must be true or false when present")
+  }
 }
 
 function validatePlacement(record) {
