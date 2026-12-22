@@ -1,13 +1,13 @@
 # Learning Inbox Agent Runbook
 
-| Field                       | Value                                                                                                   |
-| --------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Status                      | Approved by ADR-0003; usable once slice 1 creates the inbox repository, `study`, and its required check |
-| Scope                       | Every open `ready` note in one owner-started run; one pull request into `study` per note                |
-| Canonical product authority | `docs/product/PRD.md` (FR-ANN-05 to FR-ANN-07)                                                          |
-| Canonical content contract  | `docs/contracts/CONTENT_MODEL.md`                                                                       |
-| Content-editing policy      | `content/AGENTS.md`                                                                                     |
-| Decision record             | `docs/decisions/ADR-0003-owner-notes-study-branch-and-comments.md`                                      |
+| Field                       | Value                                                                                              |
+| --------------------------- | -------------------------------------------------------------------------------------------------- |
+| Status                      | Approved by ADR-0003; the inbox repository, `study`, and its required check exist since 2026-12-21 |
+| Scope                       | Every open `ready` note in one owner-started run; one pull request into `study` per note           |
+| Canonical product authority | `docs/product/PRD.md` (FR-ANN-05 to FR-ANN-07)                                                     |
+| Canonical content contract  | `docs/contracts/CONTENT_MODEL.md`                                                                  |
+| Content-editing policy      | `content/AGENTS.md`                                                                                |
+| Decision record             | `docs/decisions/ADR-0003-owner-notes-study-branch-and-comments.md`                                 |
 
 ## Purpose
 

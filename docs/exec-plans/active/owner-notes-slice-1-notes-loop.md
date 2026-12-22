@@ -208,7 +208,14 @@ No new secret, binding or deploy step. Production approval is the owner's merge 
 
 ## 19. Completion evidence
 
-Steps 1–3 are complete. Steps 4 and 5 are not started: they need the owner's go-ahead and three real notes.
+Steps 1–4 are complete. Step 5 is not started: it needs this change on `v5` and `study`, and three real notes.
+
+Step 4, approved by the owner in chat on 2026-12-21:
+
+- `Howard-Starfield/learning-inbox` is private with issues enabled. A signed-out request to its form returns `404`.
+- Its form is byte-identical to `docs/templates/learning-inbox/note.yml` (blob `c444f69`), and the five labels exist beside GitHub's defaults.
+- `study` was created from `v5` at `3c02dfe`. It requires `verify`, also for administrators because the agent uses the owner's login, and refuses force-pushes and deletion. `v5` was not changed.
+- `npm run inbox -- list` against the real repository prints "No open ready notes."
 
 | Check                           | Result                                                                                                                     |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -250,3 +257,4 @@ None.
 | Date       | Commit      | Work completed          | Evidence      | Remaining     |
 | ---------- | ----------- | ----------------------- | ------------- | ------------- |
 | 2026-12-21 | This branch | Plan written; Steps 1–3 | Sections 6–19 | Steps 4 and 5 |
+| 2026-12-21 | This branch | Step 4                  | Section 19    | Step 5        |
