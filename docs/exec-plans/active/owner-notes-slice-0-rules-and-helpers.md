@@ -1447,20 +1447,35 @@ Not applicable: no UI change.
 
 ## 19. Completion evidence
 
-Pending: filled during Step 8.
+Local checks passed on 2026-12-21. The GitHub `verify` run is pending the owner-approved push.
 
 ### Commands and results
 
 ```text
-Pending: Task 0.3 baseline and Task 8.2 results.
+RED:   new-id.test.ts failed with ERR_MODULE_NOT_FOUND; the non-boolean comments
+       test and the push-trigger test failed on their assertions
+GREEN: the three test files pass, 23 of 23
+npx tsc --noEmit                  exit 0
+npx prettier . --check            all files formatted
+npm test                          284 pass, 0 fail
+npm run validate:content          447 entities, 447 unique IDs
+npm run new-id 3                  three lower-case UUIDv4 values
+npm run new-id 0                  usage error, exit 2
+npx quartz build --concurrency=1  448 files parsed, 1181 emitted, no "✗" line
+npm run validate:graph            447 pages, 394 tags, 2546 relationships
+npx wrangler deploy --dry-run     1244 asset files read, exit 0
+Stale-phrase gate                 only the RD-11 and RD-12 "(was OQ-…)" rows
 ```
+
+The full Task 0.3 baseline was not run; only `validate-content.test.mjs` was run
+before the change (7 of 7 passed).
 
 ### Generated artifacts inspected
 
-- content manifest: pending (Task 8.2 build)
-- graph manifest: pending (`npm run validate:graph`)
+- content manifest: built; no content page changed
+- graph manifest: valid (`npm run validate:graph`)
 - category HTML: not applicable
-- Worker dry-run/build: pending (Task 8.2)
+- Worker dry-run/build: passed
 - D1 migration output: not applicable
 
 ### UI evidence
@@ -1469,7 +1484,13 @@ Not applicable: no UI change.
 
 ### Deviations from plan
 
-None yet.
+- **Branch.** Implemented on `claude/zealous-babbage-e52ca8` from `v5` `0789dcd`, with the plan commit cherry-picked from `claude/kind-kepler-095739`. ADR-0003 and the PR #11 and #12 prerequisites were already on `v5`.
+- **Task 5.1 superseded.** Root `AGENTS.md` already carried the ADR-0003 `ready`-label and `study` exceptions on `v5`, so it was not edited.
+- **Task 7.2 envelope version.** The plan moved the envelope to version 2. Accepted ADR-0003 says it starts at version 1, so `schemaVersion` stays `1`; the earlier draft shape was never implemented.
+- **Task 7.2 `currentRoute`.** The plan marked it required. ADR-0003 makes the `page` form field optional, so it is optional here.
+- **Task 6.1 labels.** The runbook says explicitly that `in-study` and `needs-answer` replace `ready`, because the envelope check rejects a note that carries both. It also states the ADR-0003 question-bank eligibility rule.
+- **Task 7.4.** SECURITY.md keeps its general no-self-merge rule beside the carve-out.
+- **`npm ci` not run.** No dependency or lockfile changed; checks used the installed packages.
 
 ## 20. Final acceptance checklist
 
@@ -1486,6 +1507,7 @@ None yet.
 
 ## 21. Completion log
 
-| Date       | Commit    | Work completed                    | Evidence                    | Remaining                 |
-| ---------- | --------- | --------------------------------- | --------------------------- | ------------------------- |
-| 2026-10-18 | (pending) | Plan drafted from ADR-0003 step 0 | Sections 6–7 reconnaissance | Owner approval; Steps 0–8 |
+| Date       | Commit      | Work completed                    | Evidence                    | Remaining                                                       |
+| ---------- | ----------- | --------------------------------- | --------------------------- | --------------------------------------------------------------- |
+| 2026-10-18 | `9201930`   | Plan drafted from ADR-0003 step 0 | Sections 6–7 reconnaissance | Owner approval; Steps 0–8                                       |
+| 2026-12-21 | This branch | Steps 1–7 and local Step 8 checks | Section 19                  | Owner-approved push, pull request, GitHub `verify`, owner merge |

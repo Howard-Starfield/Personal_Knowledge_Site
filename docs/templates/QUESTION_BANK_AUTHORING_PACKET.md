@@ -901,7 +901,7 @@ The executable V1 mapping below governs every row; no integration agent silently
 
 | Draft information                                                                   | Required disposition before publication                                                                                                        |
 | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `draftId`, assignment/batch IDs                                                     | Replace new-question draft IDs with sanctioned immutable UUIDs; retain batch identity only as review evidence                                  |
+| `draftId`, assignment/batch IDs                                                     | Replace new-question draft IDs with immutable UUIDs from `npm run new-id`; retain batch identity only as review evidence                       |
 | Proposed bank ownership/placement                                                   | Resolve to valid bank frontmatter ID, path, and course ownership; article/shared placement remains blocked pending a later placement plan      |
 | `quizGroups` and sequence                                                           | Convert reviewed groups to unique canonical quiz IDs and explicit ordered question IDs after target-page and multi-group behavior are verified |
 | `type`, prompt, options/answer, explanation                                         | Map to strict canonical V1 question variants                                                                                                   |

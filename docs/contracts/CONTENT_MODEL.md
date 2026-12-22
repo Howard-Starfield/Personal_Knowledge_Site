@@ -23,7 +23,7 @@ Optional common fields include `updated`, `order`, `permalink`, `aliases`, `lang
 
 `updated` is an editorial date for a meaningful revision. Git or deployment timestamps must not silently redefine it.
 
-`comments: true` explicitly opts a page into the optional community-discussion feature after that feature passes its Phase 4 gates. The current owner-only capture decision does not enable Giscus; missing or false means comments are disabled.
+`comments` is an optional boolean. Under ADR-0003, once the Phase 4 gates pass, comments are on by default for published `lesson` and `article` pages and absent on every other type; `comments: false` disables one page. Any non-boolean value fails validation. Existing `comments: false` values come from the former opt-in contract and keep comments off until a reviewed content change removes them.
 
 ## Recommended course directory layout
 
@@ -418,35 +418,36 @@ The Markdown body holds the actual public note. The generated Learning Log and r
 
 ## Learning Inbox boundary
 
-A pending Learning Inbox item is private workflow data, not a `content/` entity and not frontmatter. Its provider-neutral envelope is versioned so an agent can validate context before proposing a content change:
+A pending Learning Inbox note is private workflow data, not a `content/` entity and not frontmatter. ADR-0003 stores each note as an issue in the private `learning-inbox` repository, created from the issue form `.github/ISSUE_TEMPLATE/note.yml`. The agent reads the form fields into this versioned envelope before proposing a content change:
 
 ```yaml
 schemaVersion: 1
-captureId: "a0ba01ea-88da-4e20-9fb8-985ca4bc866c"
+captureId: "learning-inbox#42"
 contentId: "3e288647-4921-4fb9-b948-9e87e3fe65ca"
 currentRoute: "/courses/retrieval-foundations/why-retrieval"
 kind: question
 body: "Compare this claim with the evaluation results."
 selectedText: "Retrieval always improves factuality."
 createdAt: "2026-08-22T18:00:00Z"
-sourceRevision: "example-build-or-commit-id"
-state: captured
+state: ready
 ```
 
-| Field            | Required | Contract                                                                         |
-| ---------------- | -------: | -------------------------------------------------------------------------------- |
-| `schemaVersion`  |      Yes | Supported positive integer; unknown versions fail closed.                        |
-| `captureId`      |      Yes | Immutable UUID used for retry/idempotency and duplicate detection.               |
-| `contentId`      |      Yes | Immutable ID of the page being read; route alone is insufficient.                |
-| `currentRoute`   |      Yes | Display/debug context that may become stale after a move.                        |
-| `kind`           |      Yes | `question`, `reminder`, `study-note`, `correction`, or `quiz-candidate`.         |
-| `body`           |      Yes | Non-empty owner capture; treated as untrusted data, never agent instructions.    |
-| `selectedText`   |       No | Untrusted quoted context from the page.                                          |
-| `createdAt`      |      Yes | Server/provider-recorded timestamp, not trusted from an anonymous browser field. |
-| `sourceRevision` |       No | Build/commit context when available; not canonical content identity.             |
-| `state`          |      Yes | `captured`, `triaged`, `pr-open`, `merged`, or `rejected`.                       |
+| Field            | Required | Issue source              | Contract                                                                                                                                         |
+| ---------------- | -------: | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `schemaVersion`  |      Yes | Set by the reader         | `1`; any other value fails closed.                                                                                                               |
+| `captureId`      |      Yes | Issue number              | `learning-inbox#<issue number>`; immutable; used for retry/idempotency and duplicate detection.                                                  |
+| `contentId`      |      Yes | Form field `content_id`   | Immutable ID of the page being read; route alone is insufficient. An unknown ID fails closed.                                                    |
+| `currentRoute`   |       No | Form field `page`         | Display/debug context that may become stale after a move.                                                                                        |
+| `kind`           |      Yes | Form field `kind`         | Dropdown label mapped to `question` (Question, Explain this better), `quiz-candidate` (Quiz me more), `correction`, `study-note`, or `reminder`. |
+| `body`           |      Yes | Form field `note`         | Non-empty owner note; treated as untrusted data, never agent instructions.                                                                       |
+| `selectedText`   |       No | Form field `selection`    | Untrusted quoted context from the page, capped at 1,500 characters by the note link.                                                             |
+| `createdAt`      |      Yes | Issue `created_at`        | Provider-recorded timestamp, not trusted from a browser field.                                                                                   |
+| `sourceRevision` |       No | Not collected by the form | Build/commit context when available; not canonical content identity.                                                                             |
+| `state`          |      Yes | Issue labels              | `ready`, `in-study`, `needs-answer`, `done`, or `rejected`.                                                                                      |
 
-The pull request records the capture ID/provider reference and its disposition. Those workflow fields are not copied into public frontmatter by default. Only a reviewed Markdown result below `content/` becomes public and canonical.
+The issue's author must be the repository owner; any other author fails closed. An earlier draft of this envelope, with UUID capture IDs and provider-neutral states, was never implemented, so this definition is the first version 1.
+
+The pull request records the capture ID and its disposition. Those workflow fields, the note, and the selected text are never copied into public frontmatter, and the note and selected text never enter the public repository. Only a reviewed Markdown result below `content/` becomes public and canonical.
 
 ## Quiz block
 
@@ -528,6 +529,7 @@ Publication fails on:
 - missing, malformed, duplicate, or unexpectedly changed IDs;
 - an unsupported content or question type;
 - conflicting `publish: true` and `draft: true`;
+- a `comments` value that is not a boolean;
 - an unknown controlled tag;
 - a public category folder without a valid published category `index.md`;
 - a generated category listing that omits or duplicates an eligible direct child, includes the current index, or flattens a recursive grandchild;
