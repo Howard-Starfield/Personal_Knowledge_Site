@@ -1,6 +1,8 @@
 # Pull-request gate. Plan: docs/exec-plans/active/ci-pr-gate.md
 # Mirrors the local proof chain in docs/architecture/VERSION_MATRIX.md.
 # No deploy, publish, or tag step belongs in this workflow.
+# ADR-0003: pull_request has no branch filter so PRs into `study` run `verify`;
+# scripts/ci-workflow.test.ts pins these triggers.
 name: CI
 
 on:
@@ -8,6 +10,7 @@ on:
   push:
     branches:
       - v5
+      - study
   workflow_dispatch:
 
 permissions:
